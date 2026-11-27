@@ -8,4 +8,4 @@ Allow: /
 Disallow: /api/
 Disallow: /server/
 
-Sitemap: https://my-resume-tby3.vercel.app/sitemap.xml
+Sitemap: https://my-resume-eosin-phi.vercel.app/sitemap.xml

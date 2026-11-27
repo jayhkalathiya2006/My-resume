@@ -73,7 +73,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|\\.well-known/|llms\\.txt$|sitemap\\.xml$|robots\\.txt$|site\\.webmanifest$|favicon.*|apple-touch-icon\\.png$|images/|assets/|Jay_H_Kalathiya_Resume\\.pdf$).*)",
+      "source": "/((?!api/|\\.well-known/|google[a-zA-Z0-9]+\\.html$|llms\\.txt$|sitemap\\.xml$|robots\\.txt$|site\\.webmanifest$|favicon.*|apple-touch-icon\\.png$|images/|assets/|Jay_H_Kalathiya_Resume\\.pdf$).*)",
       "destination": "/index.html"
     }
   ]

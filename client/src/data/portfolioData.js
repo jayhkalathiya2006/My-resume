@@ -6,11 +6,13 @@ export const portfolioData = {
   location: "Surat, Gujarat, India",
   phone: "+91 9054181276",
   email: "jayhkalathiya2006@gmail.com",
+  github: "https://github.com/jayhkalathiya2006",
+  linkedin: "https://www.linkedin.com/in/jay-kalathiya-963280396/",
   company: "NO FOUND AI Tech Solution & Visyom AI",
   experience: "1+ Years",
   educationDegree: "Master of Computer Applications (MCA)",
   announcement: "⚡ Founder @ NO FOUND AI Tech Solution | Flutter Developer @ Visyom AI",
-  intro: "Flutter and Dart Developer in Surat, Gujarat, India, Founder of NO FOUND AI Tech Solution, and Mobile Application Developer with 1+ years of experience at Visyom AI — building intelligent AI software solutions, Python FastAPI backends, and cross-platform apps.",
+  intro: "Jay H. Kalathiya — Flutter Developer in Gujarat, India, Mobile App Developer, Dart Developer, and AI Solutions Founder (NO FOUND AI Tech Solution) with 1+ years of experience at Visyom AI specializing in cross-platform mobile development, Python FastAPI, and modern UI/UX.",
   profileImage: {
     webp: "/images/jay-h-kalathiya-flutter-developer.webp",
     webpSmall: "/images/jay-h-kalathiya-flutter-developer-300.webp",
@@ -36,8 +38,8 @@ export const portfolioData = {
     "UI/UX & Figma"
   ],
   about: {
-    intro: "Founder of NO FOUND AI Tech Solution and professional Flutter Developer at Visyom AI in Surat, Gujarat, India, building intelligent AI-powered software solutions and production-grade mobile applications. Working as a Flutter and Dart Developer, Python Developer (FastAPI), and AI Developer creating AI Agents & Chatbots, AI Automation, Web Technologies, and modern UI/UX implementations from proprietary AI SaaS solutions to client enterprise software.",
-    philosophy: "Modern technology thrives at the intersection of intelligent AI systems, thoughtful UI/UX, and rock-solid cross-platform architectures. As the NO FOUND AI Tech Solution Founder and a Mobile Application Developer in India, I turn ambitious concepts into intelligent, scalable digital products and fluid mobile experiences.",
+    intro: "AI Solutions Founder at NO FOUND AI Tech Solution and Flutter Developer at Visyom AI in Surat, Gujarat, India. Working across cross-platform mobile development and full-stack engineering as a Dart Developer, Python Developer, FastAPI Developer, and UI/UX Developer — building AI agents, business automation, SaaS products, and production-grade mobile applications.",
+    philosophy: "Modern technology thrives at the intersection of intelligent AI systems, thoughtful UI/UX, and rock-solid cross-platform architectures. As an AI Solutions Founder and Mobile App Developer in Gujarat, India, I turn ambitious concepts into scalable digital products and fluid mobile experiences.",
     stats: [
       { value: "Founder", label: "NO FOUND AI Tech Solution" },
       { value: "1+ Year", label: "Experience at Visyom AI" },

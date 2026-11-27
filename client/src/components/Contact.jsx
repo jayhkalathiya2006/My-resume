@@ -356,37 +356,43 @@ export const Contact = () => {
                 </a>
               )}
 
-              {/* Optional GitHub Card if provided */}
+              {/* GitHub Profile Card */}
               {portfolioData.github && (
                 <HoverTarget
                   as="a"
                   href={portfolioData.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Visit Jay H. Kalathiya GitHub profile (opens in a new tab)"
+                  title="Jay H. Kalathiya on GitHub"
                   variant="link"
-                  className="group flex items-center justify-between rounded-2xl border-2 border-ink bg-paper p-5 text-ink shadow-[5px_5px_0_#0e1030] transition-transform hover:-translate-y-1 hover:bg-sun"
+                  className="group flex items-center justify-between rounded-2xl border-2 border-ink bg-paper p-5 text-ink shadow-[5px_5px_0_#0e1030] transition-all duration-200 hover:-translate-y-1 hover:bg-sun hover:shadow-[7px_7px_0_#0e1030]"
                 >
                   <div className="flex items-center gap-3">
                     <GithubIcon className="h-5 w-5 text-volt" />
-                    <span className="font-display font-bold text-base">GitHub</span>
+                    <span className="font-display font-bold text-sm sm:text-base">
+                      GitHub Profile (@jayhkalathiya2006)
+                    </span>
                   </div>
                   <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
                 </HoverTarget>
               )}
 
-              {/* Optional LinkedIn Card if provided */}
+              {/* Prepared Personal LinkedIn Card (renders automatically when URL is added in portfolioData.js) */}
               {portfolioData.linkedin && (
                 <HoverTarget
                   as="a"
                   href={portfolioData.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Visit Jay H. Kalathiya LinkedIn profile (opens in a new tab)"
+                  title="Jay H. Kalathiya on LinkedIn"
                   variant="link"
-                  className="group flex items-center justify-between rounded-2xl border-2 border-ink bg-paper p-5 text-ink shadow-[5px_5px_0_#0e1030] transition-transform hover:-translate-y-1 hover:bg-sun"
+                  className="group flex items-center justify-between rounded-2xl border-2 border-ink bg-paper p-5 text-ink shadow-[5px_5px_0_#0e1030] transition-all duration-200 hover:-translate-y-1 hover:bg-sun hover:shadow-[7px_7px_0_#0e1030]"
                 >
                   <div className="flex items-center gap-3">
                     <LinkedinIcon className="h-5 w-5 text-volt" />
-                    <span className="font-display font-bold text-base">LinkedIn</span>
+                    <span className="font-display font-bold text-sm sm:text-base">LinkedIn Profile</span>
                   </div>
                   <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
                 </HoverTarget>

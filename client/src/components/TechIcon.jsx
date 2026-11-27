@@ -129,6 +129,6 @@ export const TechIcon = ({ name, className = "h-6 w-6" }) => {
       );
 
     default:
-      return <Sparkles className={`${className} text-[#ffd60a]`} />;
+      return <Sparkles className={`${className} text-sun`} />;
   }
 };

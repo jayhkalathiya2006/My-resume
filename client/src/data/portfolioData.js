@@ -10,21 +10,37 @@ export const portfolioData = {
   experience: "1+ Years",
   educationDegree: "Master of Computer Applications (MCA)",
   announcement: "⚡ Founder @ NO FOUND AI Tech Solution | Flutter Developer @ Visyom AI",
-  intro: "Founder of NO FOUND AI Tech Solution and results-driven Flutter Developer with 1 year of professional experience at Visyom AI, specializing in intelligent AI-powered software solutions, cross-platform mobile applications, and modern digital products.",
+  intro: "Flutter and Dart Developer in Surat, Gujarat, India, Founder of NO FOUND AI Tech Solution, and Mobile Application Developer with 1+ years of experience at Visyom AI — building intelligent AI software solutions, Python FastAPI backends, and cross-platform apps.",
+  profileImage: {
+    webp: "/images/jay-h-kalathiya-flutter-developer.webp",
+    webpSmall: "/images/jay-h-kalathiya-flutter-developer-300.webp",
+    fallback: "/images/jay-h-kalathiya-flutter-developer.jpg",
+    width: 600,
+    height: 600,
+    alt: "Jay H. Kalathiya — Flutter Developer, Mobile Application Developer, and Founder of NO FOUND AI Tech Solution in Surat, Gujarat, India"
+  },
+  resume: {
+    url: "/Jay_H_Kalathiya_Resume.pdf",
+    previewWebp: "/images/jay-h-kalathiya-resume-preview.webp",
+    previewFallback: "/images/jay-h-kalathiya-resume-preview.jpg",
+    previewWidth: 560,
+    previewHeight: 792,
+    previewAlt: "Resume preview of Jay H. Kalathiya — Flutter Developer and Mobile Application Developer in Surat, Gujarat, India"
+  },
   rotatingRoles: [
     "Founder @ NO FOUND AI Tech Solution",
-    "Flutter & Dart",
-    "Python & FastAPI",
+    "Flutter & Dart Developer",
+    "Python & FastAPI Developer",
     "AI Software Solutions",
-    "Mobile Applications",
+    "Mobile Application Developer",
     "UI/UX & Figma"
   ],
   about: {
-    intro: "Founder of NO FOUND AI Tech Solution and professional Flutter Developer at Visyom AI, building intelligent AI-powered software solutions and production-grade mobile applications. Skilled in Flutter, Dart, Python FastAPI, AI Agents & Chatbots, AI Automation, Web Technologies, and modern UI/UX implementation. Leading end-to-end digital product development from proprietary AI SaaS solutions to client enterprise software.",
-    philosophy: "Modern technology thrives at the intersection of intelligent AI systems, thoughtful UI/UX, and rock-solid cross-platform architectures. At NO FOUND AI Tech Solution and Visyom AI, I turn ambitious concepts into intelligent, scalable digital products and fluid mobile experiences.",
+    intro: "Founder of NO FOUND AI Tech Solution and professional Flutter Developer at Visyom AI in Surat, Gujarat, India, building intelligent AI-powered software solutions and production-grade mobile applications. Working as a Flutter and Dart Developer, Python Developer (FastAPI), and AI Developer creating AI Agents & Chatbots, AI Automation, Web Technologies, and modern UI/UX implementations from proprietary AI SaaS solutions to client enterprise software.",
+    philosophy: "Modern technology thrives at the intersection of intelligent AI systems, thoughtful UI/UX, and rock-solid cross-platform architectures. As the NO FOUND AI Tech Solution Founder and a Mobile Application Developer in India, I turn ambitious concepts into intelligent, scalable digital products and fluid mobile experiences.",
     stats: [
       { value: "Founder", label: "NO FOUND AI Tech Solution" },
-      { value: "1 Year", label: "Experience at Visyom AI" },
+      { value: "1+ Year", label: "Experience at Visyom AI" },
       { value: "4+", label: "Real-World Mobile & Web Projects" },
       { value: "Flutter", label: "Cross-Platform & AI Integration" }
     ],
@@ -35,11 +51,11 @@ export const portfolioData = {
       },
       {
         title: "Flutter & Cross-Platform Development",
-        desc: "Developing cross-platform mobile applications using Flutter and Dart with reactive state management and high performance."
+        desc: "Developing cross-platform mobile applications as a Flutter and Dart Developer with reactive state management and high performance."
       },
       {
-        title: "AI Integration & Automation",
-        desc: "Planning, designing, and integrating AI agents, automated workflows, and AI-powered tools into web, CRM/ERP, and mobile platforms."
+        title: "Python FastAPI, AI Integration & Automation",
+        desc: "Planning, designing, and integrating Python FastAPI services, AI agents, automated workflows, and AI-powered tools into web, CRM/ERP, and mobile platforms."
       },
       {
         title: "UI/UX & Production Store Deployment",
@@ -52,60 +68,60 @@ export const portfolioData = {
       id: "programming",
       title: "Programming",
       tags: [
-        { name: "Dart", bg: "bg-[#ffd60a] text-[#0e1030]" },
-        { name: "Python", bg: "bg-[#38bdf8] text-[#0e1030]" },
-        { name: "HTML", bg: "bg-[#f1f2ff] text-[#0e1030]" },
-        { name: "CSS", bg: "bg-[#ff5ca8] text-[#0e1030]" }
+        { name: "Dart", bg: "bg-sun text-ink" },
+        { name: "Python", bg: "bg-[#38bdf8] text-ink" },
+        { name: "HTML", bg: "bg-paper text-ink" },
+        { name: "CSS", bg: "bg-pop text-ink" }
       ]
     },
     {
       id: "framework",
       title: "Framework",
       tags: [
-        { name: "Flutter", bg: "bg-[#ffd60a] text-[#0e1030]" }
+        { name: "Flutter", bg: "bg-sun text-ink" }
       ]
     },
     {
       id: "backend",
       title: "Backend & Database",
       tags: [
-        { name: "Python", bg: "bg-[#ffd60a] text-[#0e1030]" },
-        { name: "FastAPI", bg: "bg-[#ff5ca8] text-[#0e1030]" }
+        { name: "Python", bg: "bg-sun text-ink" },
+        { name: "FastAPI", bg: "bg-pop text-ink" }
       ]
     },
     {
       id: "development",
       title: "Development",
       tags: [
-        { name: "Mobile Application Development", bg: "bg-[#ffd60a] text-[#0e1030]" },
-        { name: "Frontend Development", bg: "bg-[#f1f2ff] text-[#0e1030]" },
-        { name: "API Integration", bg: "bg-[#ff5ca8] text-[#0e1030]" }
+        { name: "Mobile Application Development", bg: "bg-sun text-ink" },
+        { name: "Frontend Development", bg: "bg-paper text-ink" },
+        { name: "API Integration", bg: "bg-pop text-ink" }
       ]
     },
     {
       id: "design",
       title: "Design",
       tags: [
-        { name: "UI/UX Design", bg: "bg-[#ffd60a] text-[#0e1030]" },
-        { name: "Responsive UI", bg: "bg-[#f1f2ff] text-[#0e1030]" },
-        { name: "Figma-to-Flutter Implementation", bg: "bg-[#ff5ca8] text-[#0e1030]" }
+        { name: "UI/UX Design", bg: "bg-sun text-ink" },
+        { name: "Responsive UI", bg: "bg-paper text-ink" },
+        { name: "Figma-to-Flutter Implementation", bg: "bg-pop text-ink" }
       ]
     },
     {
       id: "tools",
       title: "Tools",
       tags: [
-        { name: "AI Development Tools", bg: "bg-[#ffd60a] text-[#0e1030]" },
-        { name: "Google AdMob", bg: "bg-[#f1f2ff] text-[#0e1030]" }
+        { name: "AI Development Tools", bg: "bg-sun text-ink" },
+        { name: "Google AdMob", bg: "bg-paper text-ink" }
       ]
     },
     {
       id: "other",
       title: "Other",
       tags: [
-        { name: "Application Testing", bg: "bg-[#ffd60a] text-[#0e1030]" },
-        { name: "Debugging", bg: "bg-[#f1f2ff] text-[#0e1030]" },
-        { name: "Google Play Store Deployment", bg: "bg-[#ff5ca8] text-[#0e1030]" }
+        { name: "Application Testing", bg: "bg-sun text-ink" },
+        { name: "Debugging", bg: "bg-paper text-ink" },
+        { name: "Google Play Store Deployment", bg: "bg-pop text-ink" }
       ]
     }
   ],
@@ -138,8 +154,8 @@ export const portfolioData = {
       type: "Founder / Entrepreneurship Experience",
       current: true,
       badge: "Own Venture",
-      cardColor: "bg-[#ffd60a] text-[#0e1030]",
-      tagColor: "bg-[#2f2bff] text-[#f1f2ff]",
+      cardColor: "bg-sun text-ink",
+      tagColor: "bg-volt text-paper",
       overview: "AI-based IT & software development company operating on a hybrid model (client services + own AI products), specializing in intelligent software solutions, AI-powered applications, automation, and custom digital products.",
       description: [
         "Planning and developing AI-powered software solutions.",
@@ -162,8 +178,8 @@ export const portfolioData = {
       type: "Professional Experience",
       current: false,
       badge: "Industry Experience",
-      cardColor: "bg-[#f1f2ff] text-[#0e1030]",
-      tagColor: "bg-[#ffd60a] text-[#0e1030]",
+      cardColor: "bg-paper text-ink",
+      tagColor: "bg-sun text-ink",
       description: [
         "Developing cross-platform mobile applications using Flutter and Dart.",
         "Implementing modern and responsive UI/UX designs.",
@@ -185,6 +201,9 @@ export const portfolioData = {
       category: "Mobile Application",
       period: "Production Project",
       tech: ["Flutter", "Dart", "Google AdMob"],
+      imageWebp: "/images/project-sudoku-puzzle-game-flutter.webp",
+      imageFallback: "/images/project-sudoku-puzzle-game-flutter.jpg",
+      imageAlt: "Sudoku Puzzle Game — Production Flutter and Dart mobile game by Jay H. Kalathiya with Google AdMob on Google Play Store",
       description: "A Flutter-based Sudoku puzzle game designed to provide an engaging and user-friendly gaming experience.",
       features: [
         "Flutter-based mobile game development.",
@@ -205,6 +224,9 @@ export const portfolioData = {
       category: "Real Estate CRM",
       period: "Enterprise Project",
       tech: ["Frontend Development", "UI/UX", "Web Technologies", "AI Tools"],
+      imageWebp: "/images/project-buildercrm-real-estate-crm.webp",
+      imageFallback: "/images/project-buildercrm-real-estate-crm.jpg",
+      imageAlt: "BuilderCRM — Multi-panel Real Estate CRM web platform built by Jay H. Kalathiya",
       description: "A multi-panel Real Estate CRM platform designed to manage builders, brokers, employees, customers, properties, and business operations.",
       features: [
         "Super Admin Panel.",
@@ -229,6 +251,9 @@ export const portfolioData = {
       category: "Food Delivery Platform",
       period: "Platform Project",
       tech: ["Flutter", "Web Development", "UI/UX"],
+      imageWebp: "/images/project-food-delivery-flutter-app.webp",
+      imageFallback: "/images/project-food-delivery-flutter-app.jpg",
+      imageAlt: "Food Delivery Application — Multi-platform Flutter customer and delivery partner apps with web panels by Jay H. Kalathiya",
       description: "A multi-platform food delivery application connecting customers, restaurants, delivery partners, and administrators.",
       features: [
         "Super Admin Web Panel.",
@@ -250,6 +275,9 @@ export const portfolioData = {
       category: "Social Media Mobile Application",
       period: "Mobile Application",
       tech: ["Flutter", "Dart", "Figma", "UI/UX"],
+      imageWebp: "/images/project-umbrella-social-media-flutter.webp",
+      imageFallback: "/images/project-umbrella-social-media-flutter.jpg",
+      imageAlt: "Umbrella App — Social media mobile application built with Flutter, Dart, and Figma UI/UX by Jay H. Kalathiya",
       description: "A social media mobile application inspired by modern social networking platforms with interactive communication and content-sharing features.",
       features: [
         "Flutter Mobile App Development.",
@@ -289,24 +317,24 @@ export const portfolioData = {
   learningPillars: [
     {
       title: "Cross-Platform Flutter Architecture",
-      desc: "Architecting clean, scalable Flutter applications with responsive layouts and robust state management."
+      desc: "Architecting clean, scalable Flutter and Dart applications with responsive layouts and robust state management."
     },
     {
       title: "Figma-to-Flutter & UI/UX Design",
       desc: "Translating complex design systems into intuitive, pixel-perfect Flutter widgets and interactive micro-animations."
     },
     {
-      title: "Firebase & Cloud Services",
-      desc: "Integrating Firebase authentication, real-time databases, push notifications, and third-party RESTful APIs."
+      title: "Python FastAPI, Firebase & Cloud Services",
+      desc: "Building Python FastAPI backends and integrating Firebase authentication, real-time databases, push notifications, and RESTful APIs."
     },
     {
       title: "AI Development Tools & Optimization",
-      desc: "Leveraging cutting-edge AI development tools for accelerated coding, debugging, testing, and store readiness."
+      desc: "Leveraging AI agents, automation workflows, and AI development tools for accelerated coding, debugging, testing, and store readiness."
     }
   ],
   contact: {
     headingWords: ["Got", "something", "worth", "building?"],
-    subtitle: "Tell me what you're trying to build or ship. I read and respond to every message myself.",
+    subtitle: "Looking for a Flutter Developer in Surat, Gujarat, India, or collaborating on mobile apps, Python FastAPI, or AI solutions? Tell me what you're building — I read and respond to every message myself.",
     openTo: [
       "Founder / Leadership roles",
       "Flutter Developer roles",

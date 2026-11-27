@@ -8,12 +8,14 @@ import { portfolioData } from '../data/portfolioData';
 const WAVE_BARS = 44;
 
 export const Waveform = () => {
+  const wrapRef = useRef(null);
   const barsRef = useRef([]);
 
   useEffect(() => {
     let intensity = 0.15;
     let prevPos = { x: 0, y: 0 };
     let animId = 0;
+    let isVisible = true;
 
     const onPointerMove = (e) => {
       const dist = Math.hypot(e.clientX - prevPos.x, e.clientY - prevPos.y);
@@ -22,6 +24,10 @@ export const Waveform = () => {
     };
 
     const loop = (time) => {
+      if (!isVisible || document.hidden) {
+        animId = 0;
+        return;
+      }
       intensity = Math.max(0.12, intensity * 0.96);
       barsRef.current.forEach((bar, idx) => {
         if (!bar) return;
@@ -32,24 +38,46 @@ export const Waveform = () => {
       animId = requestAnimationFrame(loop);
     };
 
+    const startLoop = () => {
+      if (!animId && isVisible && !document.hidden) {
+        animId = requestAnimationFrame(loop);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+      },
+      { threshold: 0 }
+    );
+    if (wrapRef.current) observer.observe(wrapRef.current);
+
+    const onVisibilityChange = () => {
+      if (!document.hidden) startLoop();
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    animId = requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    startLoop();
 
     return () => {
       cancelAnimationFrame(animId);
+      observer.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
 
   return (
-    <div className="flex h-16 items-center gap-[3px] sm:h-20" aria-hidden="true">
+    <div ref={wrapRef} className="flex h-16 items-center gap-0.75 sm:h-20" aria-hidden="true">
       {Array.from({ length: WAVE_BARS }).map((_, i) => {
-        const color = i % 7 === 0 ? 'bg-[#ff5ca8]' : i % 3 === 0 ? 'bg-[#ffd60a]' : 'bg-[#2f2bff]';
+        const color = i % 7 === 0 ? 'bg-pop' : i % 3 === 0 ? 'bg-sun' : 'bg-volt';
         return (
           <span
             key={i}
             ref={(el) => (barsRef.current[i] = el)}
-            className={`block h-full w-[4px] origin-center rounded-full sm:w-[5px] ${color}`}
+            className={`block h-full w-1 origin-center rounded-full sm:w-1.25 ${color}`}
             style={{ transform: 'scaleY(0.2)' }}
           />
         );
@@ -95,25 +123,25 @@ export const Hero = ({ ready = true }) => {
       rotation: () => gsap.utils.random(-140, 140),
       scale: () => gsap.utils.random(0.3, 2.2),
       opacity: 0,
-      duration: 1.1,
+      duration: 1.0,
       ease: 'expo.out',
-      stagger: { each: 0.035, from: 'random' }
+      stagger: { each: 0.03, from: 'random' }
     })
       .from('.hero-sticker', {
         scale: 0,
         rotation: -140,
-        duration: 0.9,
+        duration: 0.8,
         ease: 'back.out(1.8)'
       }, '-=0.7')
       .fromTo('.hero-fade', {
-        y: 40,
+        y: 30,
         opacity: 0
       }, {
         y: 0,
         opacity: 1,
-        duration: 0.7,
+        duration: 0.6,
         ease: 'power3.out',
-        stagger: 0.08
+        stagger: 0.07
       }, '-=0.6');
 
     return () => {
@@ -121,7 +149,7 @@ export const Hero = ({ ready = true }) => {
     };
   }, [ready]);
 
-  // Dynamic interactive font weight proximity tracking
+  // Dynamic interactive font weight proximity tracking (paused when offscreen or settled)
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!window.matchMedia('(pointer: fine)').matches) return;
@@ -130,14 +158,15 @@ export const Hero = ({ ready = true }) => {
     if (!letters.length) return;
 
     let pointer = { x: -9999, y: -9999 };
-    let weights = letters.map(() => 900);
-
-    const onPointer = (e) => {
-      pointer = { x: e.clientX, y: e.clientY };
-    };
-
+    const weights = letters.map(() => 900);
     let animId = 0;
+    let isVisible = true;
+
     const update = () => {
+      animId = 0;
+      if (!isVisible || document.hidden) return;
+
+      let needsMoreFrames = false;
       letters.forEach((letter, i) => {
         const rect = letter.getBoundingClientRect();
         const centerX = rect.left + rect.width / 2;
@@ -145,20 +174,41 @@ export const Hero = ({ ready = true }) => {
         const dist = Math.hypot(pointer.x - centerX, pointer.y - centerY);
         const intensity = Math.max(0, 1 - dist / 320);
 
-        // Interpolate target weight between 300 and 900
         const targetWeight = 900 - intensity * 600;
-        weights[i] += (targetWeight - weights[i]) * 0.18;
+        const delta = targetWeight - weights[i];
+        if (Math.abs(delta) > 0.5) {
+          needsMoreFrames = true;
+        }
+        weights[i] += delta * 0.18;
         letter.style.fontWeight = Math.round(weights[i]);
         letter.style.color = intensity > 0.5 ? '#2f2bff' : '#0e1030';
       });
-      animId = requestAnimationFrame(update);
+
+      if (needsMoreFrames) {
+        animId = requestAnimationFrame(update);
+      }
     };
 
+    const onPointer = (e) => {
+      pointer = { x: e.clientX, y: e.clientY };
+      if (!animId && isVisible && !document.hidden) {
+        animId = requestAnimationFrame(update);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+      },
+      { threshold: 0 }
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
+
     window.addEventListener('mousemove', onPointer, { passive: true });
-    animId = requestAnimationFrame(update);
 
     return () => {
       cancelAnimationFrame(animId);
+      observer.disconnect();
       window.removeEventListener('mousemove', onPointer);
     };
   }, []);
@@ -181,23 +231,28 @@ export const Hero = ({ ready = true }) => {
     <section
       id="home"
       ref={containerRef}
-      className="relative min-h-[100svh] overflow-hidden pt-28 pb-10 sm:pt-32"
+      aria-label="Jay H. Kalathiya — Hero introduction"
+      className="relative min-h-svh overflow-hidden pt-28 pb-10 sm:pt-32"
     >
       <div className="layer mx-auto max-w-7xl px-4 sm:px-8">
         {/* Top Status Pill */}
-        <div className="hero-fade inline-flex max-w-full items-center gap-2 rounded-full border-2 border-[#0e1030] bg-[#ffd60a] px-3.5 py-1.5 font-display text-xs font-bold text-[#0e1030] shadow-[3px_3px_0_#0e1030] sm:px-4 sm:py-2 sm:text-sm">
-          <span className="relative flex h-2.5 w-2.5 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff5ca8] opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#ff5ca8]" />
+        <div className="hero-fade inline-flex max-w-full items-center gap-2 rounded-full border-2 border-ink bg-sun px-3.5 py-1.5 font-display text-xs font-bold text-ink shadow-[3px_3px_0_#0e1030] sm:px-4 sm:py-2 sm:text-sm">
+          <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pop opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-pop" />
           </span>
           <span className="truncate">{portfolioData.announcement}</span>
         </div>
 
-        {/* Giant Main Typographic Headline */}
-        <h1 className="relative mt-6 font-display leading-[0.88] tracking-[-0.04em] text-[#0e1030]">
+        {/* Giant Main Typographic Headline with semantic accessible H1 */}
+        <h1 className="sr-only">
+          Jay H. Kalathiya — Flutter Developer, Mobile Application Developer, and Founder of NO FOUND AI Tech Solution in Surat, Gujarat, India
+        </h1>
+
+        <div className="relative mt-6 font-display leading-[0.88] tracking-[-0.04em] text-ink">
           {/* First Name & Draggable Avatar Sticker Row */}
           <div className="flex items-center gap-2.5 sm:gap-6">
-            <motion.span style={{ x: xLeft }} className="block shrink-0">
+            <motion.span style={{ x: xLeft }} className="block shrink-0" aria-hidden="true">
               {renderLetters('Jay H.', 'text-[13.5vw] sm:text-[clamp(3.5rem,13vw,13.5rem)]')}
             </motion.span>
 
@@ -216,7 +271,7 @@ export const Hero = ({ ready = true }) => {
                   className="relative h-[clamp(3.8rem,10.5vw,10.5rem)] w-[clamp(3.8rem,10.5vw,10.5rem)] cursor-grab active:cursor-grabbing"
                 >
                   {/* Spinning circular badge text */}
-                  <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full animate-spin-slow">
+                  <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full animate-spin-slow" aria-hidden="true">
                     <defs>
                       <path
                         id="ring"
@@ -224,49 +279,61 @@ export const Hero = ({ ready = true }) => {
                       />
                     </defs>
                     <circle cx="100" cy="100" r="98" fill="#ff5ca8" />
-                    <text className="fill-[#0e1030] font-display text-[14px] font-bold tracking-[0.22em] uppercase">
+                    <text className="fill-ink font-display text-[14px] font-bold tracking-[0.22em] uppercase">
                       <textPath href="#ring">
-                        flutter developer * mobile apps * dart * firebase *
+                        flutter developer * mobile apps * dart * python *
                       </textPath>
                     </text>
                   </svg>
 
-                  {/* Avatar Portrait */}
-                  <img
-                    src="/avatar.jpg"
-                    alt="Jay H. Kalathiya"
-                    draggable="false"
-                    className="absolute inset-[18%] h-[64%] w-[64%] rounded-full border-2 border-[#0e1030] object-cover shadow-[4px_4px_0_#0e1030]"
-                  />
+                  {/* Optimized Responsive Avatar Portrait */}
+                  <picture>
+                    <source
+                      type="image/webp"
+                      srcSet={`${portfolioData.profileImage.webpSmall} 300w, ${portfolioData.profileImage.webp} 600w`}
+                      sizes="(max-width: 640px) 72px, 112px"
+                    />
+                    <img
+                      src={portfolioData.profileImage.fallback}
+                      alt={portfolioData.profileImage.alt}
+                      width={portfolioData.profileImage.width}
+                      height={portfolioData.profileImage.height}
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
+                      draggable="false"
+                      className="absolute inset-[18%] h-[64%] w-[64%] rounded-full border-2 border-ink object-cover shadow-[4px_4px_0_#0e1030]"
+                    />
+                  </picture>
                 </motion.div>
               </HoverTarget>
             </motion.div>
           </div>
 
           {/* Last Name */}
-          <motion.span style={{ x: xRight }} className="block mt-1 sm:mt-2">
+          <motion.span style={{ x: xRight }} className="block mt-1 sm:mt-2" aria-hidden="true">
             {renderLetters('Kalathiya', 'justify-start sm:justify-end text-[8.8vw] sm:text-[clamp(3rem,11.5vw,11.8rem)] sm:pr-[2vw]')}
           </motion.span>
-        </h1>
+        </div>
 
         {/* Subtitle & Dynamic Rotating Tag */}
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div>
-            <p className="hero-fade text-xl font-medium leading-relaxed text-[#0e1030] sm:text-2xl sm:leading-snug max-w-2xl">
+            <p className="hero-fade text-xl font-medium leading-relaxed text-ink sm:text-2xl sm:leading-snug max-w-2xl">
               {portfolioData.intro}
             </p>
 
             <div className="hero-fade mt-6 flex flex-wrap items-center gap-3 font-display text-base font-bold sm:text-lg">
-              <span className="text-[#4a4e78]">Right now that means</span>
-              <div className="relative inline-block h-10 min-w-[14ch]">
+              <span className="text-ink-soft">Right now that means</span>
+              <div className="relative inline-flex min-h-10 items-center">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={roleIndex}
-                    initial={{ y: 20, opacity: 0 }}
+                    initial={{ y: 12, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -20, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="absolute left-0 top-0 inline-flex items-center rounded-full bg-[#2f2bff] px-4 py-1.5 text-sm font-bold text-[#f1f2ff] shadow-[2px_2px_0_#0e1030]"
+                    exit={{ y: -12, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="inline-flex items-center rounded-full bg-volt px-4 py-1.5 text-sm font-bold text-paper shadow-[2px_2px_0_#0e1030] whitespace-nowrap"
                   >
                     {portfolioData.rotatingRoles[roleIndex]}
                   </motion.span>
@@ -279,6 +346,8 @@ export const Hero = ({ ready = true }) => {
               <HoverTarget
                 as="a"
                 href="#projects"
+                aria-label="Explore Jay H. Kalathiya Flutter and AI projects"
+                title="View Flutter, Mobile & Web Projects"
                 onClick={(e) => {
                   e.preventDefault();
                   const target = document.querySelector('#projects');
@@ -288,7 +357,7 @@ export const Hero = ({ ready = true }) => {
                   }
                 }}
                 variant="link"
-                className="rounded-full border-2 border-[#0e1030] bg-[#2f2bff] px-8 py-4 font-display text-lg font-bold text-[#f1f2ff] shadow-[4px_4px_0_#0e1030] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#0e1030] hover:bg-[#1d19c9]"
+                className="rounded-full border-2 border-ink bg-volt px-8 py-4 font-display text-lg font-bold text-paper shadow-[4px_4px_0_#0e1030] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#0e1030] hover:bg-volt-deep"
               >
                 See the work
               </HoverTarget>
@@ -296,6 +365,8 @@ export const Hero = ({ ready = true }) => {
               <HoverTarget
                 as="a"
                 href="#contact"
+                aria-label="Contact Jay H. Kalathiya to start a project or discuss Flutter roles"
+                title="Start a Project with Jay H. Kalathiya"
                 onClick={(e) => {
                   e.preventDefault();
                   const target = document.querySelector('#contact');
@@ -305,7 +376,7 @@ export const Hero = ({ ready = true }) => {
                   }
                 }}
                 variant="link"
-                className="rounded-full border-2 border-[#0e1030] bg-[#f1f2ff] px-8 py-4 font-display text-lg font-bold text-[#0e1030] shadow-[4px_4px_0_#0e1030] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#0e1030] hover:bg-[#ffd60a]"
+                className="rounded-full border-2 border-ink bg-paper px-8 py-4 font-display text-lg font-bold text-ink shadow-[4px_4px_0_#0e1030] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#0e1030] hover:bg-sun"
               >
                 Start a project
               </HoverTarget>
@@ -315,8 +386,8 @@ export const Hero = ({ ready = true }) => {
           {/* Interactive Audio Waveform */}
           <div className="hero-fade lg:justify-self-end">
             <Waveform />
-            <p className="mt-3 flex items-center gap-2 text-sm font-medium text-[#4a4e78]">
-              <Sparkles className="h-4 w-4 text-[#2f2bff]" />
+            <p className="mt-3 flex items-center gap-2 text-sm font-medium text-ink-soft">
+              <Sparkles className="h-4 w-4 text-volt" aria-hidden="true" />
               <span>Move your cursor or finger. The waveform is listening.</span>
             </p>
           </div>
@@ -336,10 +407,11 @@ export const Hero = ({ ready = true }) => {
               }
             }}
             variant="link"
-            aria-label="Scroll to about"
-            className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#0e1030] text-[#0e1030] transition-colors hover:bg-[#0e1030] hover:text-[#f1f2ff]"
+            aria-label="Scroll to About Jay H. Kalathiya section"
+            title="Scroll to About Me"
+            className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink text-ink transition-colors hover:bg-ink hover:text-paper"
           >
-            <ArrowDown className="h-5 w-5 animate-bounce" />
+            <ArrowDown className="h-5 w-5 animate-bounce" aria-hidden="true" />
           </HoverTarget>
         </div>
       </div>

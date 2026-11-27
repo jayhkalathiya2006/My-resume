@@ -41,9 +41,9 @@ export const CursorProvider = ({ children }) => {
     const handleMouseDown = () => setIsMouseDown(true);
     const handleMouseUp = () => setIsMouseDown(false);
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('mousedown', handleMouseDown, { passive: true });
+    window.addEventListener('mouseup', handleMouseUp, { passive: true });
 
     return () => {
       document.documentElement.classList.remove('has-cursor');
@@ -91,7 +91,7 @@ export const CursorProvider = ({ children }) => {
                 initial={{ opacity: 0, scale: 0.4 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.4 }}
-                className="pointer-events-none fixed left-0 top-0 z-[101] whitespace-nowrap font-display text-xs font-bold text-[#0e1030]"
+                className="pointer-events-none fixed left-0 top-0 z-[101] whitespace-nowrap font-display text-xs font-bold text-ink"
                 style={{
                   x: smoothX,
                   y: smoothY,
@@ -99,7 +99,7 @@ export const CursorProvider = ({ children }) => {
                   translateY: '-50%'
                 }}
               >
-                <span className="rounded-full bg-[#ffd60a] px-3 py-1.5 shadow-[2px_2px_0_#0e1030]">
+                <span className="rounded-full bg-sun px-3 py-1.5 shadow-[2px_2px_0_#0e1030]">
                   {cursorState.label}
                 </span>
               </motion.div>
@@ -109,7 +109,7 @@ export const CursorProvider = ({ children }) => {
           {/* Center Precision Pop Dot */}
           <motion.div
             aria-hidden="true"
-            className="pointer-events-none fixed left-0 top-0 z-[100] h-1.5 w-1.5 rounded-full bg-[#ff5ca8]"
+            className="pointer-events-none fixed left-0 top-0 z-[100] h-1.5 w-1.5 rounded-full bg-pop"
             style={{
               x: mouseX,
               y: mouseY,

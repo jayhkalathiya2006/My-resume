@@ -1,0 +1,25 @@
+# Jay H. Kalathiya Portfolio
+
+> Official portfolio of Jay H. Kalathiya — Flutter and Dart Developer, Mobile Application Developer, Python FastAPI Developer, AI Developer, and Founder of NO FOUND AI Tech Solution based in Surat, Gujarat, India.
+
+## Core Pages and Documents
+
+- [Jay H. Kalathiya Portfolio](https://my-resume-tby3.vercel.app/): Main portfolio featuring biography, skills, experience, projects, education, and contact information.
+- [Jay H. Kalathiya Resume (PDF)](https://my-resume-tby3.vercel.app/Jay_H_Kalathiya_Resume.pdf): Downloadable two-page resume detailing Flutter, Dart, Python FastAPI, AI software solutions, projects, and academic qualifications.
+- [XML Sitemap](https://my-resume-tby3.vercel.app/sitemap.xml): Sitemap indexing canonical portfolio URLs and images.
+
+## Portfolio Sections
+
+- [About Jay H. Kalathiya](https://my-resume-tby3.vercel.app/#about): Background covering NO FOUND AI Tech Solution, 1+ year of Flutter development experience at Visyom AI, and product engineering philosophy.
+- [Technical Skills](https://my-resume-tby3.vercel.app/#skills): Core stack including Flutter, Dart, Python, FastAPI, HTML, CSS, Firebase, REST API integration, UI/UX design, Figma-to-Flutter, Google AdMob, and Google Play Store deployment.
+- [Professional Experience](https://my-resume-tby3.vercel.app/#experience): Roles as Founder and AI Technology Developer at NO FOUND AI Tech Solution and Flutter Developer at Visyom AI in Surat, Gujarat, India.
+- [Selected Projects](https://my-resume-tby3.vercel.app/#projects): Production and enterprise software including Sudoku Puzzle Game, BuilderCRM, Food Delivery Application, and Umbrella App.
+- [Education and Learning](https://my-resume-tby3.vercel.app/#education): Master of Computer Applications (MCA, 2026–2028) at Parul University and completed Bachelor of Computer Applications (BCA).
+- [Contact Jay H. Kalathiya](https://my-resume-tby3.vercel.app/#contact): Contact form, direct email, phone, and availability for founder, Flutter, Python FastAPI, AI, and UI/UX roles.
+
+## Verified Profiles and Live Products
+
+- [GitHub Profile (jayhkalathiya2006)](https://github.com/jayhkalathiya2006): GitHub account hosting Jay H. Kalathiya's portfolio repository.
+- [NO FOUND AI Tech Solution on LinkedIn](https://www.linkedin.com/company/no-found007): Company profile for NO FOUND AI Tech Solution, founded by Jay H. Kalathiya.
+- [Visyom AI on LinkedIn](https://in.linkedin.com/company/visyom-ai): Company profile for Visyom AI in Surat, Gujarat, India.
+- [Sudoku Puzzle Game on Google Play Store](https://play.google.com/store/apps/details?id=com.pencil.puzzle.game&hl=en_IN): Production Flutter and Dart mobile puzzle game integrated with Google AdMob.

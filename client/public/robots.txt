@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /server/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /server/
+
+Sitemap: https://my-resume-tby3.vercel.app/sitemap.xml

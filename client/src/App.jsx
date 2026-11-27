@@ -18,12 +18,16 @@ import { Education } from './components/Education';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
-export default function App() {
-  const [isReady, setIsReady] = useState(false);
+export default function App({ isPrerender = false }) {
+  const [isReady, setIsReady] = useState(isPrerender);
 
   useEffect(() => {
+    if (isPrerender) return;
+
     // Initialize Lenis smooth scroll
     const lenis = new Lenis({
       lerp: 0.08,
@@ -47,24 +51,32 @@ export default function App() {
       lenis.destroy();
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
-  }, []);
+  }, [isPrerender]);
 
   useEffect(() => {
-    if (isReady) {
-      setTimeout(() => {
+    if (isReady && !isPrerender) {
+      const id = setTimeout(() => {
         ScrollTrigger.refresh();
-      }, 300);
+      }, 250);
+      return () => clearTimeout(id);
     }
-  }, [isReady]);
+  }, [isReady, isPrerender]);
 
   return (
     <CursorProvider>
-      <Preloader onDone={() => setIsReady(true)} />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-full focus:border-2 focus:border-ink focus:bg-sun focus:px-5 focus:py-2.5 focus:font-display focus:text-sm focus:font-bold focus:text-ink focus:shadow-[4px_4px_0_#0e1030]"
+      >
+        Skip to main content
+      </a>
+
+      {!isPrerender && <Preloader onDone={() => setIsReady(true)} />}
       <CanvasBackground />
       <ProgressBar />
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <Hero ready={isReady} />
 
         <Marquee
@@ -79,7 +91,7 @@ export default function App() {
             'Mobile Development',
             'AI Tools'
           ]}
-          className="bg-[#2f2bff] text-[#ffd60a]"
+          className="bg-volt text-sun"
         />
 
         <About />
@@ -99,7 +111,7 @@ export default function App() {
             'Figma to Flutter',
             'Google Play Store'
           ]}
-          className="bg-[#ffd60a] text-[#0e1030]"
+          className="bg-sun text-ink"
           reverse={true}
         />
 

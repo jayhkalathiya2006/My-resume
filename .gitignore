@@ -1,0 +1,4 @@
+khushi_portfolio/
+node_modules/
+client/dist/
+client/.prerender-tmp/

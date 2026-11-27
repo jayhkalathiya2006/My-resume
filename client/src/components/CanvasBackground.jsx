@@ -67,6 +67,10 @@ export const CanvasBackground = () => {
     };
 
     const animate = (time) => {
+      if (document.hidden) {
+        animId = 0;
+        return;
+      }
       const currentScrollY = window.scrollY;
       scrollVelocity += (currentScrollY - lastScrollY - scrollVelocity) * 0.2;
       lastScrollY = currentScrollY;
@@ -159,11 +163,18 @@ export const CanvasBackground = () => {
       });
     };
 
+    const onVisibilityChange = () => {
+      if (!document.hidden && !prefersReducedMotion && !animId) {
+        animId = requestAnimationFrame(animate);
+      }
+    };
+
     resize();
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     window.addEventListener('pointerleave', handlePointerLeave);
-    window.addEventListener('click', handleClick);
+    window.addEventListener('click', handleClick, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     if (prefersReducedMotion) {
       drawStatic();
@@ -177,6 +188,7 @@ export const CanvasBackground = () => {
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerleave', handlePointerLeave);
       window.removeEventListener('click', handleClick);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
 

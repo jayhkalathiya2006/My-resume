@@ -5,6 +5,7 @@ const StarIcon = ({ className = 'h-10 w-10' }) => (
   <svg
     viewBox="0 0 24 24"
     fill="currentColor"
+    aria-hidden="true"
     className={`shrink-0 animate-spin-slow ${className}`}
   >
     <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
@@ -13,9 +14,8 @@ const StarIcon = ({ className = 'h-10 w-10' }) => (
 
 export const Marquee = ({
   items = [],
-  className = 'bg-[#2f2bff] text-[#ffd60a]',
-  reverse = false,
-  baseVelocity = 2
+  className = 'bg-volt text-sun',
+  reverse = false
 }) => {
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
@@ -23,8 +23,10 @@ export const Marquee = ({
   const skewX = useTransform(smoothVelocity, [-2000, 0, 2000], [-6, 0, 6]);
 
   return (
-    <div className={`overflow-hidden py-6 select-none sm:py-9 ${className}`} aria-label={items.join(', ')}>
+    <div className={`overflow-hidden py-6 select-none sm:py-9 ${className}`}>
+      <p className="sr-only">{items.join(' • ')}</p>
       <motion.div
+        aria-hidden="true"
         className="flex w-max whitespace-nowrap"
         style={{ skewX }}
       >
@@ -39,14 +41,14 @@ export const Marquee = ({
             ease: 'linear'
           }}
         >
-          {/* Double items for seamless infinite loop */}
+          {/* Repeat items for seamless infinite visual loop */}
           {[...items, ...items, ...items, ...items].map((item, idx) => (
             <span key={idx} className="flex items-center gap-6">
               <span
                 className={`font-display text-4xl font-black tracking-tight transition-all duration-300 hover:scale-105 sm:text-7xl lg:text-8xl ${
                   idx % 2 === 1
                     ? 'outline-text hover:[-webkit-text-fill-color:currentColor]'
-                    : 'hover:text-[#ff5ca8]'
+                    : 'hover:text-pop'
                 }`}
               >
                 {item}

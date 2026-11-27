@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://my-resume-tby3.vercel.app/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://my-resume-tby3.vercel.app/images/jay-h-kalathiya-flutter-developer.webp</image:loc>
+      <image:title>Jay H. Kalathiya — Flutter Developer and Founder of NO FOUND AI Tech Solution</image:title>
+      <image:caption>Portrait of Jay H. Kalathiya, Flutter and Dart Mobile Application Developer in Surat, Gujarat, India</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://my-resume-tby3.vercel.app/images/jay-h-kalathiya-portfolio-og.jpg</image:loc>
+      <image:title>Jay H. Kalathiya Portfolio Preview</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://my-resume-tby3.vercel.app/images/jay-h-kalathiya-resume-preview.webp</image:loc>
+      <image:title>Jay H. Kalathiya Resume Preview</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://my-resume-tby3.vercel.app/Jay_H_Kalathiya_Resume.pdf</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>

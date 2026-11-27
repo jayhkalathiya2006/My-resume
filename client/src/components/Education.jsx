@@ -6,21 +6,22 @@ import { TiltCard } from './About';
 
 export const Education = () => {
   return (
-    <section id="education" className="bg-[#f1f2ff] py-24 sm:py-32">
+    <section id="education" aria-labelledby="education-heading" className="bg-paper py-24 sm:py-32">
       <div className="layer mx-auto max-w-7xl px-4 sm:px-8">
         {/* Section Heading */}
         <motion.h2
+          id="education-heading"
           initial={{ opacity: 0, scale: 0.9, rotate: -3 }}
           whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ type: 'spring', stiffness: 110, damping: 14 }}
-          className="font-display text-[clamp(2.6rem,7vw,6.5rem)] font-black leading-[0.92] tracking-[-0.04em] text-[#0e1030]"
+          className="font-display text-[clamp(2.6rem,7vw,6.5rem)] font-black leading-[0.92] tracking-[-0.04em] text-ink"
         >
-          Academic foundation & technical growth
+          Academic foundation &amp; technical growth
         </motion.h2>
 
-        <p className="mt-6 max-w-2xl text-xl text-[#4a4e78] sm:text-2xl font-medium">
-          Master of Computer Applications (MCA) at Parul University paired with hands-on cross-platform mobile and frontend application development.
+        <p className="mt-6 max-w-2xl text-xl text-ink-soft sm:text-2xl font-medium">
+          Master of Computer Applications (MCA) at Parul University paired with hands-on Flutter &amp; Dart mobile development, Python FastAPI backends, and AI application engineering.
         </p>
 
         {/* Degree Cards */}
@@ -35,28 +36,28 @@ export const Education = () => {
             >
               <TiltCard className="h-full">
                 <article
-                  className={`group flex h-full flex-col rounded-[2rem] border-2 border-[#0e1030] p-7 shadow-[8px_8px_0_#0e1030] sm:p-10 ${
-                    idx === 0 ? 'bg-[#ffd60a] text-[#0e1030]' : 'bg-[#f1f2ff] text-[#0e1030]'
+                  className={`group flex h-full flex-col rounded-4xl border-2 border-ink p-7 shadow-[8px_8px_0_#0e1030] sm:p-10 ${
+                    idx === 0 ? 'bg-sun text-ink' : 'bg-paper text-ink'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-[#0e1030] bg-[#f1f2ff] text-[#0e1030] transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-ink bg-paper text-ink transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110" aria-hidden="true">
                       {idx === 0 ? (
-                        <GraduationCap className="h-8 w-8 text-[#2f2bff]" />
+                        <GraduationCap className="h-8 w-8 text-volt" />
                       ) : (
-                        <Award className="h-8 w-8 text-[#2f2bff]" />
+                        <Award className="h-8 w-8 text-volt" />
                       )}
                     </span>
 
                     <div className="flex flex-wrap items-center gap-2">
                       {edu.status && (
-                        <span className={`rounded-full border-2 border-[#0e1030] px-3 py-1 font-display text-xs font-bold shadow-[2px_2px_0_#0e1030] ${
-                          edu.isCurrent ? 'bg-[#ff5ca8] text-[#0e1030]' : 'bg-[#2f2bff] text-[#f1f2ff]'
+                        <span className={`rounded-full border-2 border-ink px-3 py-1 font-display text-xs font-bold shadow-[2px_2px_0_#0e1030] ${
+                          edu.isCurrent ? 'bg-pop text-ink' : 'bg-volt text-paper'
                         }`}>
                           {edu.status}
                         </span>
                       )}
-                      <span className="rounded-full border-2 border-[#0e1030] bg-[#f1f2ff] px-4 py-1 font-display text-xs font-bold text-[#0e1030] shadow-[2px_2px_0_#0e1030]">
+                      <span className="rounded-full border-2 border-ink bg-paper px-4 py-1 font-display text-xs font-bold text-ink shadow-[2px_2px_0_#0e1030]">
                         {edu.period}
                       </span>
                     </div>
@@ -80,7 +81,7 @@ export const Education = () => {
         </div>
 
         {/* Going Deeper Focus Pillars */}
-        <h3 className="mt-20 font-display text-2xl font-black text-[#0e1030] sm:text-3xl">
+        <h3 className="mt-20 font-display text-2xl font-black text-ink sm:text-3xl">
           Going deeper on right now
         </h3>
 
@@ -93,9 +94,9 @@ export const Education = () => {
               viewport={{ once: true, margin: '-40px' }}
               whileHover={{ y: -6, rotate: idx % 2 === 0 ? 1 : -1 }}
               transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-              className="flex items-start gap-4 rounded-2xl border-2 border-[#0e1030] bg-[#f1f2ff] p-6 shadow-[5px_5px_0_#0e1030]"
+              className="flex items-start gap-4 rounded-2xl border-2 border-ink bg-paper p-6 shadow-[5px_5px_0_#0e1030]"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-[#0e1030] bg-[#2f2bff] text-[#ffd60a]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border-2 border-ink bg-volt text-sun" aria-hidden="true">
                 {idx === 0 && <Layers className="h-6 w-6" />}
                 {idx === 1 && <Cpu className="h-6 w-6" />}
                 {idx === 2 && <Database className="h-6 w-6" />}
@@ -103,10 +104,10 @@ export const Education = () => {
               </div>
 
               <div>
-                <h4 className="font-display text-lg font-bold text-[#0e1030]">
+                <h4 className="font-display text-lg font-bold text-ink">
                   {pillar.title}
                 </h4>
-                <p className="mt-1 text-sm leading-relaxed text-[#4a4e78] font-medium">
+                <p className="mt-1 text-sm leading-relaxed text-ink-soft font-medium">
                   {pillar.desc}
                 </p>
               </div>

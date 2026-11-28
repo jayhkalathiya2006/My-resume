@@ -7,7 +7,7 @@ export const portfolioData = {
   phone: "+91 9054181276",
   email: "jayhkalathiya2006@gmail.com",
   github: "https://github.com/jayhkalathiya2006",
-  linkedin: "https://www.linkedin.com/in/jay-kalathiya-963280396/",
+  linkedin: "https://www.linkedin.com/in/jay-h-kalathiya-963280396/",
   company: "NO FOUND AI Tech Solution & Visyom AI",
   experience: "1+ Years",
   educationDegree: "Master of Computer Applications (MCA)",

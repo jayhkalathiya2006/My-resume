@@ -254,24 +254,24 @@ export const Hero = ({ ready = true }) => {
           </span>
 
           {/* First Name & Draggable Avatar Sticker Row */}
-          <div className="flex items-center gap-2.5 sm:gap-6">
+          <span className="flex items-center gap-2.5 sm:gap-6">
             <motion.span style={{ x: xLeft }} className="block shrink-0" aria-hidden="true">
               {renderLetters('Jay H.', 'text-[13.5vw] sm:text-[clamp(3.5rem,13vw,13.5rem)]')}
             </motion.span>
 
             {/* Draggable Avatar Sticker */}
-            <motion.div
-              className="hero-sticker shrink-0 -mt-1 sm:-mt-4"
+            <motion.span
+              className="hero-sticker block shrink-0 -mt-1 sm:-mt-4"
               style={{ rotate: stickerRotate }}
             >
-              <HoverTarget variant="drag" label="Drag me" as="div">
-                <motion.div
+              <HoverTarget variant="drag" label="Drag me" as="span" className="block">
+                <motion.span
                   drag
                   dragSnapToOrigin
                   dragElastic={0.6}
                   whileHover={{ scale: 1.08 }}
                   whileDrag={{ scale: 1.18, rotate: 14 }}
-                  className="relative h-[clamp(3.8rem,10.5vw,10.5rem)] w-[clamp(3.8rem,10.5vw,10.5rem)] cursor-grab active:cursor-grabbing"
+                  className="relative block h-[clamp(3.8rem,10.5vw,10.5rem)] w-[clamp(3.8rem,10.5vw,10.5rem)] cursor-grab active:cursor-grabbing"
                 >
                   {/* Spinning circular badge text */}
                   <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full animate-spin-slow" aria-hidden="true">
@@ -308,10 +308,10 @@ export const Hero = ({ ready = true }) => {
                       className="absolute inset-[18%] h-[64%] w-[64%] rounded-full border-2 border-ink object-cover shadow-[4px_4px_0_#0e1030]"
                     />
                   </picture>
-                </motion.div>
+                </motion.span>
               </HoverTarget>
-            </motion.div>
-          </div>
+            </motion.span>
+          </span>
 
           {/* Last Name */}
           <motion.span style={{ x: xRight }} className="block mt-1 sm:mt-2" aria-hidden="true">

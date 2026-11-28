@@ -77,8 +77,8 @@ export const Preloader = ({ onDone }) => {
           </div>
 
           <div className="overflow-hidden">
-            <p className="loader-word font-display text-[28vw] font-black leading-[0.8] text-sun sm:text-[20vw] tracking-tighter">
-              <span ref={countRef}>0</span>
+            <p className="loader-word font-display text-[28vw] font-black leading-[0.8] text-sun sm:text-[20vw] tracking-tighter tabular-nums">
+              <span ref={countRef} className="inline-block min-w-[2.2em] text-right">0</span>
             </p>
           </div>
         </div>

@@ -13,7 +13,7 @@
     content="Jay H. Kalathiya, Jay Kalathiya, Flutter Developer, Mobile App Developer, Dart Developer, Firebase, Python, AI Solutions, UI/UX Design, Surat, Gujarat, India, NO FOUND AI Tech Solution, Visyom AI" />
   <meta name="author" content="Jay H. Kalathiya" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="googlebot" content="index, follow" />
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://my-resume-eosin-phi.vercel.app/" />
 
   <!-- Favicons & App Manifest -->
@@ -52,9 +52,11 @@
   <link rel="preload" as="image" type="image/webp"
     href="/images/jay-h-kalathiya-flutter-developer-300.webp"
     imagesrcset="/images/jay-h-kalathiya-flutter-developer-300.webp 300w, /images/jay-h-kalathiya-flutter-developer.webp 600w"
-    imagesizes="(max-width: 640px) 168px, 168px" />
+    imagesizes="(max-width: 640px) 72px, 112px" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Unbounded:wght@300;400;600;700;800;900&display=swap" />
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Unbounded:wght@300;400;600;700;800;900&display=swap"
     rel="stylesheet" />
@@ -101,7 +103,14 @@
         "primaryImageOfPage": {
           "@id": "https://my-resume-eosin-phi.vercel.app/#primaryimage"
         },
-        "dateModified": "2026-11-28T10:39:00+05:30"
+        "hasPart": [
+          { "@id": "https://my-resume-eosin-phi.vercel.app/#sudoku-puzzle-game" },
+          { "@id": "https://my-resume-eosin-phi.vercel.app/#buildercrm" },
+          { "@id": "https://my-resume-eosin-phi.vercel.app/#food-delivery-app" },
+          { "@id": "https://my-resume-eosin-phi.vercel.app/#umbrella-app" },
+          { "@id": "https://my-resume-eosin-phi.vercel.app/#resume" }
+        ],
+        "dateModified": "2026-11-28T11:52:00+05:30"
       },
       {
         "@type": "Person",
@@ -140,11 +149,26 @@
           "@type": "CollegeOrUniversity",
           "name": "Parul University"
         },
-        "hasCredential": {
-          "@type": "EducationalOccupationalCredential",
-          "name": "Bachelor of Computer Applications (BCA)",
-          "credentialCategory": "degree"
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Parul University"
         },
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Master of Computer Applications (MCA)",
+            "credentialCategory": "degree",
+            "recognizedBy": {
+              "@type": "CollegeOrUniversity",
+              "name": "Parul University"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Bachelor of Computer Applications (BCA)",
+            "credentialCategory": "degree"
+          }
+        ],
         "hasOccupation": {
           "@type": "Occupation",
           "name": "Flutter Developer",
@@ -152,7 +176,7 @@
             "@type": "City",
             "name": "Surat, Gujarat, India"
           },
-          "skills": "Flutter, Dart, Python, FastAPI, Cross-platform Mobile Development, Mobile Application Development, AI Software Solutions, Firebase, REST API Integration, UI/UX Design, Figma-to-Flutter, Google AdMob, Google Play Store Deployment"
+          "skills": "Flutter, Dart, Python, FastAPI, Cross-platform Mobile Development, Mobile Application Development, AI Software Solutions, AI Development Tools, Firebase, REST API Integration, UI/UX Design, Figma-to-Flutter, Google AdMob, Google Play Store Deployment"
         },
         "knowsAbout": [
           "Flutter",
@@ -162,6 +186,7 @@
           "Python",
           "FastAPI",
           "AI Software Solutions",
+          "AI Development Tools",
           "AI Agents and Chatbots",
           "AI Automation",
           "Firebase",
@@ -205,17 +230,55 @@
         }
       },
       {
-        "@type": "MobileApplication",
+        "@type": "CreativeWork",
+        "additionalType": "https://schema.org/MobileApplication",
         "@id": "https://my-resume-eosin-phi.vercel.app/#sudoku-puzzle-game",
         "name": "Sudoku Puzzle Game",
-        "operatingSystem": "Android",
-        "applicationCategory": "GameApplication",
+        "genre": "Mobile Application",
+        "keywords": "Flutter, Dart, Google AdMob, Android, Google Play Store",
         "url": "https://play.google.com/store/apps/details?id=com.pencil.puzzle.game&hl=en_IN",
         "image": "https://my-resume-eosin-phi.vercel.app/images/project-sudoku-puzzle-game-flutter.jpg",
         "author": {
           "@id": "https://my-resume-eosin-phi.vercel.app/#person"
         },
-        "description": "A Flutter-based Sudoku puzzle mobile game built with Dart and Google AdMob monetization, deployed on the Google Play Store."
+        "description": "A Flutter-based Sudoku puzzle game built with Dart and Google AdMob monetization, deployed on the Google Play Store."
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://my-resume-eosin-phi.vercel.app/#buildercrm",
+        "name": "BuilderCRM",
+        "genre": "Real Estate CRM",
+        "keywords": "Frontend Development, UI/UX, Web Technologies, AI Tools",
+        "image": "https://my-resume-eosin-phi.vercel.app/images/project-buildercrm-real-estate-crm.jpg",
+        "author": {
+          "@id": "https://my-resume-eosin-phi.vercel.app/#person"
+        },
+        "description": "A multi-panel Real Estate CRM platform designed to manage builders, brokers, employees, customers, properties, and business operations."
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://my-resume-eosin-phi.vercel.app/#food-delivery-app",
+        "name": "Food Delivery Application",
+        "genre": "Food Delivery Platform",
+        "keywords": "Flutter, Web Development, UI/UX",
+        "image": "https://my-resume-eosin-phi.vercel.app/images/project-food-delivery-flutter-app.jpg",
+        "author": {
+          "@id": "https://my-resume-eosin-phi.vercel.app/#person"
+        },
+        "description": "A multi-platform food delivery application connecting customers, restaurants, delivery partners, and administrators."
+      },
+      {
+        "@type": "CreativeWork",
+        "additionalType": "https://schema.org/MobileApplication",
+        "@id": "https://my-resume-eosin-phi.vercel.app/#umbrella-app",
+        "name": "Umbrella App",
+        "genre": "Social Media Mobile Application",
+        "keywords": "Flutter, Dart, Figma, UI/UX",
+        "image": "https://my-resume-eosin-phi.vercel.app/images/project-umbrella-social-media-flutter.jpg",
+        "author": {
+          "@id": "https://my-resume-eosin-phi.vercel.app/#person"
+        },
+        "description": "A social media mobile application inspired by modern social networking platforms with interactive communication and content-sharing features."
       },
       {
         "@type": "DigitalDocument",

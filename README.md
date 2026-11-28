@@ -4,7 +4,7 @@ Official personal portfolio of **Jay H. Kalathiya**, Flutter Developer, Mobile A
 
 - **Live Portfolio:** https://my-resume-eosin-phi.vercel.app/
 - **Resume (PDF):** https://my-resume-eosin-phi.vercel.app/Jay_H_Kalathiya_Resume.pdf
-- **LinkedIn:** https://www.linkedin.com/in/jay-kalathiya-963280396/
+- **LinkedIn:** https://www.linkedin.com/in/jay-h-kalathiya-963280396/
 - **GitHub:** https://github.com/jayhkalathiya2006
 
 ## Core Stack & Focus

@@ -35,7 +35,7 @@ export const Projects = () => {
               transition={{ type: 'spring', stiffness: 90, damping: 15 }}
               className="font-display text-[clamp(3rem,10vw,9.5rem)] font-black leading-[0.88] tracking-tighter"
             >
-              Selected
+              Selected{' '}
               <br />
               <span className="outline-text">work</span>
             </motion.h2>

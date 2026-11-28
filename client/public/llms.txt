@@ -15,11 +15,11 @@
 - [Professional Experience](https://my-resume-eosin-phi.vercel.app/#experience): Roles as Founder & AI Technology Developer at NO FOUND AI Tech Solution and Flutter Developer at Visyom AI in Surat, Gujarat, India.
 - [Selected Projects](https://my-resume-eosin-phi.vercel.app/#projects): Production and enterprise applications including Sudoku Puzzle Game, BuilderCRM, Food Delivery Application, and Umbrella App.
 - [Education and Learning](https://my-resume-eosin-phi.vercel.app/#education): Master of Computer Applications (MCA, 2026–2028) at Parul University and completed Bachelor of Computer Applications (BCA).
-- [Contact Jay H. Kalathiya](https://my-resume-eosin-phi.vercel.app/#contact): Contact form, email, phone, GitHub link, and availability for founder, Flutter, Python FastAPI, AI, and UI/UX roles.
+- [Contact Jay H. Kalathiya](https://my-resume-eosin-phi.vercel.app/#contact): Contact form, email, phone, LinkedIn, and GitHub links, and availability for founder, Flutter, Python FastAPI, AI, and UI/UX roles.
 
 ## Verified Profiles and Live Products
 
-- [LinkedIn Profile (Jay Kalathiya)](https://www.linkedin.com/in/jay-kalathiya-963280396/): Verified personal LinkedIn profile of Jay H. Kalathiya.
+- [LinkedIn Profile (Jay H. Kalathiya)](https://www.linkedin.com/in/jay-h-kalathiya-963280396/): Verified personal LinkedIn profile of Jay H. Kalathiya.
 - [GitHub Profile (jayhkalathiya2006)](https://github.com/jayhkalathiya2006): GitHub account hosting Jay H. Kalathiya's portfolio repository.
 - [NO FOUND AI Tech Solution on LinkedIn](https://www.linkedin.com/company/no-found007): Company profile for NO FOUND AI Tech Solution, founded by Jay H. Kalathiya.
 - [Visyom AI on LinkedIn](https://in.linkedin.com/company/visyom-ai): Company profile for Visyom AI in Surat, Gujarat, India.

@@ -27,18 +27,8 @@ export const SkillsPlayground = () => {
         </motion.h2>
 
         <p className="mt-6 max-w-2xl text-xl text-paper/85 sm:text-2xl font-medium">
-          Flutter, Dart, Python, FastAPI, AI tools, and UI/UX — pick a layer, then throw the pieces around. They're grouped the way I actually reach for them.
+          Flutter, Dart, Firebase, Python, FastAPI, AI solutions, and UI/UX Design — pick a layer, then throw the pieces around. They're grouped the way I actually reach for them.
         </p>
-
-        {/* Accessible full skill summary for screen readers and crawlers */}
-        <dl className="sr-only">
-          {portfolioData.skillLayers.map((layer) => (
-            <div key={layer.id}>
-              <dt>{layer.title}</dt>
-              <dd>{layer.tags.map((t) => t.name).join(', ')}</dd>
-            </div>
-          ))}
-        </dl>
 
         {/* Category Buttons & Draggable Playground */}
         <div className="mt-14 grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)]">
@@ -130,7 +120,7 @@ export const SkillsPlayground = () => {
             Technologies &amp; Tools in Production
           </h3>
 
-          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+          <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
             {portfolioData.techGridIcons.map((tech) => (
               <li key={tech.name}>
                 <HoverTarget

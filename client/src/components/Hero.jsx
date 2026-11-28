@@ -244,12 +244,15 @@ export const Hero = ({ ready = true }) => {
           <span className="truncate">{portfolioData.announcement}</span>
         </div>
 
-        {/* Giant Main Typographic Headline with semantic accessible H1 */}
-        <h1 className="sr-only">
-          Jay H. Kalathiya — Flutter Developer, Mobile Application Developer, and Founder of NO FOUND AI Tech Solution in Surat, Gujarat, India
-        </h1>
+        {/* Giant Main Typographic Headline with visible H1 */}
+        <h1
+          aria-labelledby="hero-h1-label"
+          className="relative mt-6 font-display leading-[0.88] tracking-[-0.04em] text-ink"
+        >
+          <span id="hero-h1-label" className="sr-only">
+            Jay H. Kalathiya — Flutter Developer and Mobile App Developer
+          </span>
 
-        <div className="relative mt-6 font-display leading-[0.88] tracking-[-0.04em] text-ink">
           {/* First Name & Draggable Avatar Sticker Row */}
           <div className="flex items-center gap-2.5 sm:gap-6">
             <motion.span style={{ x: xLeft }} className="block shrink-0" aria-hidden="true">
@@ -314,11 +317,14 @@ export const Hero = ({ ready = true }) => {
           <motion.span style={{ x: xRight }} className="block mt-1 sm:mt-2" aria-hidden="true">
             {renderLetters('Kalathiya', 'justify-start sm:justify-end text-[8.8vw] sm:text-[clamp(3rem,11.5vw,11.8rem)] sm:pr-[2vw]')}
           </motion.span>
-        </div>
+        </h1>
 
         {/* Subtitle & Dynamic Rotating Tag */}
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <div>
+            <p className="hero-fade mb-3 font-display text-base font-bold text-volt sm:text-lg">
+              {portfolioData.title} • {portfolioData.location}
+            </p>
             <p className="hero-fade text-xl font-medium leading-relaxed text-ink sm:text-2xl sm:leading-snug max-w-2xl">
               {portfolioData.intro}
             </p>

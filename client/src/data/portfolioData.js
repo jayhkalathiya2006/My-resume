@@ -12,7 +12,7 @@ export const portfolioData = {
   experience: "1+ Years",
   educationDegree: "Master of Computer Applications (MCA)",
   announcement: "⚡ Founder @ NO FOUND AI Tech Solution | Flutter Developer @ Visyom AI",
-  intro: "Jay H. Kalathiya — Flutter Developer in Gujarat, India, Mobile App Developer, Dart Developer, and AI Solutions Founder (NO FOUND AI Tech Solution) with 1+ years of experience at Visyom AI specializing in cross-platform mobile development, Python FastAPI, and modern UI/UX.",
+  intro: "Jay H. Kalathiya — Flutter Developer and Mobile App Developer from Surat, Gujarat, India, and Founder of NO FOUND AI Tech Solution. With 1+ years of experience at Visyom AI, I build cross-platform mobile apps, Firebase integrations, Python FastAPI backends, AI solutions, and modern UI/UX.",
   profileImage: {
     webp: "/images/jay-h-kalathiya-flutter-developer.webp",
     webpSmall: "/images/jay-h-kalathiya-flutter-developer-300.webp",
@@ -38,8 +38,8 @@ export const portfolioData = {
     "UI/UX & Figma"
   ],
   about: {
-    intro: "AI Solutions Founder at NO FOUND AI Tech Solution and Flutter Developer at Visyom AI in Surat, Gujarat, India. Working across cross-platform mobile development and full-stack engineering as a Dart Developer, Python Developer, FastAPI Developer, and UI/UX Developer — building AI agents, business automation, SaaS products, and production-grade mobile applications.",
-    philosophy: "Modern technology thrives at the intersection of intelligent AI systems, thoughtful UI/UX, and rock-solid cross-platform architectures. As an AI Solutions Founder and Mobile App Developer in Gujarat, India, I turn ambitious concepts into scalable digital products and fluid mobile experiences.",
+    intro: "Jay H. Kalathiya is a Flutter Developer, Mobile App Developer, and Founder of NO FOUND AI Tech Solution based in Surat, Gujarat, India, with 1+ years of industry experience at Visyom AI. Working as a Dart Developer and Python FastAPI engineer, I build cross-platform mobile applications, Firebase backends, AI solutions and agents, and clean UI/UX designs from proprietary SaaS products to enterprise platforms.",
+    philosophy: "Modern technology thrives at the intersection of intelligent AI systems, thoughtful UI/UX design, and rock-solid cross-platform architectures. At NO FOUND AI Tech Solution and Visyom AI in Surat, Gujarat, India, I turn ambitious concepts into scalable digital products and fluid mobile experiences.",
     stats: [
       { value: "Founder", label: "NO FOUND AI Tech Solution" },
       { value: "1+ Year", label: "Experience at Visyom AI" },
@@ -88,7 +88,8 @@ export const portfolioData = {
       title: "Backend & Database",
       tags: [
         { name: "Python", bg: "bg-sun text-ink" },
-        { name: "FastAPI", bg: "bg-pop text-ink" }
+        { name: "FastAPI", bg: "bg-pop text-ink" },
+        { name: "Firebase", bg: "bg-paper text-ink" }
       ]
     },
     {
@@ -132,6 +133,7 @@ export const portfolioData = {
     { name: "Dart", category: "Programming" },
     { name: "Python", category: "Language" },
     { name: "FastAPI", category: "Backend" },
+    { name: "Firebase", category: "Backend" },
     { name: "HTML", category: "Frontend" },
     { name: "CSS", category: "Frontend" },
     { name: "Mobile Dev", category: "Development" },
@@ -143,6 +145,7 @@ export const portfolioData = {
     { name: "AI Dev Tools", category: "Tools" },
     { name: "Google AdMob", category: "Tools" },
     { name: "App Testing", category: "Quality" },
+    { name: "Debugging", category: "Quality" },
     { name: "Play Store", category: "Deployment" }
   ],
   experiences: [

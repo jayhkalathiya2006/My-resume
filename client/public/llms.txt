@@ -1,10 +1,10 @@
-# Jay H. Kalathiya Portfolio
+# Jay Kalathiya – Official Portfolio | Flutter Developer & AI Founder
 
-> Official portfolio of Jay H. Kalathiya — Flutter Developer, Mobile App Developer, Dart Developer, Python & FastAPI Developer, UI/UX Developer, and AI Solutions Founder (NO FOUND AI Tech Solution) in Surat, Gujarat, India.
+> Official portfolio of Jay Kalathiya (Jay H. Kalathiya) — Flutter Developer, Mobile App Developer, Dart Developer, Python & FastAPI Developer, UI/UX Developer, and AI Founder (NO FOUND AI Tech Solution) in Surat, Gujarat, India.
 
 ## Core Pages and Documents
 
-- [Jay H. Kalathiya Portfolio](https://my-resume-eosin-phi.vercel.app/): Main portfolio featuring biography, technical skills, experience, projects, education, and contact information.
+- [Jay Kalathiya – Official Portfolio](https://my-resume-eosin-phi.vercel.app/): Main portfolio featuring biography, technical skills, experience, projects, education, and contact information.
 - [Jay H. Kalathiya Resume (PDF)](https://my-resume-eosin-phi.vercel.app/Jay_H_Kalathiya_Resume.pdf): Downloadable two-page resume detailing Flutter, Dart, Python FastAPI, AI software solutions, projects, and education.
 - [XML Sitemap](https://my-resume-eosin-phi.vercel.app/sitemap.xml): Sitemap indexing canonical portfolio URLs and images.
 
